@@ -9,8 +9,9 @@
 
 ```
 EnterpriseAI/
-├── md/                          ← 마크다운 플레이북
+├── md/                          ← 마크다운 플레이북 (개념/가이드)
 ├── html/                        ← HTML 플레이북 (브라우저 열람)
+├── implementation/              ← 🆕 파트너 엔지니어 실행 가이드
 ├── terraform/gemini-enterprise/ ← Gemini Enterprise Terraform 코드
 └── README.md                    ← 이 파일
 ```
@@ -40,6 +41,19 @@ EnterpriseAI/
 | **3제품 비교** | [Enterprise-AI-Comparison.html](html/Enterprise-AI-Comparison.html) |
 
 > 💡 GitHub에서 HTML 파일을 직접 렌더링하지 않으므로, 로컬에 클론 후 브라우저로 열거나 GitHub Pages를 활성화하세요.
+
+---
+
+## 🔧 실행 가이드 (Implementation Guide)
+
+파트너 엔지니어가 **이 문서만 보고 구축 작업을 완료**할 수 있는 실행 가이드입니다.
+사전 수집 체크리스트 → 환경 구성 → 보안 설정 → 인수인계 → 트러블슈팅까지 전 과정 포함.
+
+| 제품 | 실행 가이드 |
+|------|-----------|
+| Claude Enterprise | [Claude-Implementation-Guide.md](implementation/Claude-Implementation-Guide.md) |
+| Gemini Enterprise | [Gemini-Implementation-Guide.md](implementation/Gemini-Implementation-Guide.md) |
+| ChatGPT Enterprise | [ChatGPT-Implementation-Guide.md](implementation/ChatGPT-Implementation-Guide.md) |
 
 ---
 
