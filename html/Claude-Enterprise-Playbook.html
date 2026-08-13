@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Enterprise 플레이북</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0; padding: 0;
+    background: #ffffff; color: #2d3748;
+    font-size: 15px; line-height: 1.8;
+  }
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: #1e293b; padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .top-bar nav {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; gap: 0;
+  }
+  .top-bar a {
+    display: block; padding: 14px 22px;
+    color: #cbd5e1; text-decoration: none;
+    font-size: 0.88em; font-weight: 500;
+    letter-spacing: 0.3px; transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  .top-bar a:hover { color: #ffffff; background: #334155; border-bottom-color: #60a5fa; }
+  .top-bar a.active { color: #ffffff; border-bottom-color: #3b82f6; background: #334155; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 40px 80px; }
+  h1 { font-size: 2em; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; letter-spacing: -0.5px; }
+  h2 { font-size: 1.45em; font-weight: 700; color: #1e293b; margin: 52px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+  h3 { font-size: 1.15em; font-weight: 700; color: #334155; margin: 32px 0 12px; }
+  h4 { font-size: 1em; font-weight: 600; color: #475569; margin: 24px 0 8px; }
+  p { margin: 12px 0; color: #374151; }
+  table {
+    border-collapse: separate; border-spacing: 0;
+    width: 100%; margin: 20px 0; font-size: 0.88em;
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  th {
+    background: #f8fafc; color: #1e293b;
+    font-weight: 700; padding: 12px 16px;
+    text-align: left; border-bottom: 2px solid #e2e8f0;
+    font-size: 0.92em;
+  }
+  td { padding: 11px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  code {
+    background: #f1f5f9; padding: 2px 7px;
+    border-radius: 4px; font-size: 0.88em;
+    font-family: 'SF Mono', 'Fira Code', Menlo, monospace;
+    color: #be185d;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0;
+    padding: 20px 24px; border-radius: 10px;
+    overflow-x: auto; font-size: 0.84em;
+    line-height: 1.6; margin: 20px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+  blockquote {
+    border-left: 4px solid #3b82f6; margin: 20px 0;
+    padding: 14px 20px; background: #eff6ff;
+    border-radius: 0 8px 8px 0; color: #1e40af; font-size: 0.93em;
+  }
+  ul, ol { padding-left: 24px; margin: 12px 0; }
+  li { margin: 6px 0; color: #374151; }
+  a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  a:hover { color: #1d4ed8; text-decoration: underline; }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 40px 0; }
+  strong { color: #1e293b; font-weight: 700; }
+  @media (max-width: 768px) {
+    .container { padding: 24px 16px 60px; }
+    .top-bar nav { flex-wrap: wrap; }
+    .top-bar a { padding: 10px 14px; font-size: 0.82em; }
+    h1 { font-size: 1.5em; }
+    table { font-size: 0.8em; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <nav>
+    <a href="Claude-Enterprise-Playbook.html" class="active">Claude Enterprise</a>
+    <a href="Gemini-Enterprise-Playbook.html" >Gemini Enterprise</a>
+    <a href="ChatGPT-Enterprise-Playbook.html" >ChatGPT Enterprise</a>
+    <a href="Enterprise-AI-Comparison.html" >3제품 비교</a>
+  </nav>
+</div>
+<div class="container">
+<h1 id="claude-enterprise">Claude Enterprise 파트너 아키텍트 플레이북</h1>
+<blockquote>
+<p>작성 기준: Anthropic 공식 문서 (2026년 8월 기준)
+대상: Claude Enterprise 도입 고객을 상대로 아키텍팅 및 구축 업무를 수행하는 파트너 아키텍트
+💡 이 문서는 AI나 IT 보안에 익숙하지 않은 분도 이해할 수 있도록 주요 용어를 풀어서 설명합니다.</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 제품 개요</h2>
+<h3 id="11-claude-enterprise">1.1 Claude Enterprise란?</h3>
+<p>Claude Enterprise는 <strong>회사 전체가 안전하게 AI를 쓸 수 있도록 만든 유료 서비스</strong>입니다.</p>
+<p>쉽게 말해, 개인이 쓰는 ChatGPT나 Claude와 달리:
+- 회사 관리자가 "누가, 무엇을, 어디까지" 쓸 수 있는지 통제할 수 있고
+- 직원들이 입력한 내용이 AI 모델 학습에 사용되지 않으며
+- 회사의 보안·규정 요건을 충족하는 기능들이 포함되어 있습니다.</p>
+<blockquote>
+<p>비유: 개인용 Claude가 "개인 노트북"이라면, Claude Enterprise는 "회사가 관리하는 업무용 노트북"입니다.</p>
+</blockquote>
+<h3 id="12">1.2 무엇이 포함되나요?</h3>
+<table>
+<thead>
+<tr>
+<th>제품</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Chat</strong></td>
+<td>AI와 대화하며 질문, 문서 작성, 분석을 하는 기본 도구. 웹/데스크톱/모바일에서 사용</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>개발자가 터미널(명령어 창)이나 코드 편집기에서 AI에게 코딩을 시키는 도구</td>
+</tr>
+<tr>
+<td><strong>Claude Cowork</strong></td>
+<td>AI가 직접 파일을 만들고, 코드를 실행하고, 여러 단계의 작업을 자동으로 처리하는 데스크톱 에이전트</td>
+</tr>
+<tr>
+<td><strong>Connectors</strong></td>
+<td>Claude가 Google Drive, GitHub, Slack 같은 회사 도구에 직접 접근해서 정보를 가져오는 연결 기능</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13">1.3 가격은 어떻게 되나요?</h3>
+<ul>
+<li><strong>기본 요금</strong>: 1인당 월 $22 (연간 계약, 최소 20명부터)</li>
+<li><strong>사용량 추가 요금</strong>: 많이 쓰면 쓴 만큼 추가 과금 (종량제)</li>
+<li><strong>시트(좌석) 종류</strong>:</li>
+<li>Chat 시트: 대화 기능만 사용</li>
+<li>Chat+Code 시트: 대화 + 코딩 에이전트 사용</li>
+<li>Claude Enterprise 시트: 모든 기능 사용</li>
+</ul>
+<blockquote>
+<p>💡 "시트(Seat)"란? 소프트웨어에서 "1명이 사용할 수 있는 라이선스 1개"를 의미합니다. 20시트 = 20명이 사용 가능.</p>
+</blockquote>
+<h3 id="14-ai">1.4 AI 모델</h3>
+<p>Anthropic이 만든 모든 Claude 모델(Mythos, Fable, Opus, Sonnet, Haiku)을 사용할 수 있습니다. Chat, Code, Cowork 어디서든 동일한 최신 모델이 적용됩니다.</p>
+<hr />
+<h2 id="2">2. 아키텍처 (시스템 구조)</h2>
+<blockquote>
+<p>💡 "아키텍처"란? 시스템이 어떻게 연결되어 동작하는지를 보여주는 전체 설계도입니다.</p>
+</blockquote>
+<h3 id="21">2.1 전체 흐름 (큰 그림)</h3>
+<pre><code>직원이 로그인 시도
+    ↓
+회사 인증 시스템(SSO)에서 본인 확인
+    ↓
+Claude Enterprise 워크스페이스에 입장
+    ↓
+원하는 도구 사용:
+    ├── Claude Chat (웹/앱에서 AI 대화)
+    ├── Claude Code (코딩 작업)
+    ├── Claude Cowork (자동화 작업)
+    └── Connectors (회사 도구 연결)
+           ├── Google Drive (문서)
+           ├── GitHub (코드 저장소)
+           ├── Slack (메신저)
+           ├── Microsoft 365 (이메일/캘린더)
+           └── 회사 자체 시스템
+</code></pre>
+<h3 id="22">2.2 로그인과 사용자 관리</h3>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSO (Single Sign-On)</strong></td>
+<td>회사 계정 하나로 여러 서비스에 로그인하는 방식. 예: 회사 이메일로 로그인하면 Claude도 자동 접근</td>
+</tr>
+<tr>
+<td><strong>SAML / OIDC</strong></td>
+<td>SSO를 구현하는 기술 규격 이름. IT팀이 설정하는 부분</td>
+</tr>
+<tr>
+<td><strong>SCIM</strong></td>
+<td>회사 인사시스템과 Claude를 자동 연동하는 기술. 직원이 입사하면 자동으로 Claude 계정 생성, 퇴사하면 자동 삭제</td>
+</tr>
+<tr>
+<td><strong>JIT (Just-in-Time)</strong></td>
+<td>직원이 처음 로그인할 때 자동으로 계정이 만들어지는 방식</td>
+</tr>
+<tr>
+<td><strong>도메인 캡처</strong></td>
+<td>"@회사.com" 이메일을 쓰는 사람이 자동으로 우리 회사 워크스페이스로 안내되는 기능</td>
+</tr>
+</tbody>
+</table>
+<p><strong>참고 문서</strong>: <a href="https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso">SSO 설정</a>, <a href="https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning">SCIM 설정</a></p>
+<h3 id="23">2.3 보안 기능</h3>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IP 허용목록</strong></td>
+<td>"이 IP 주소(=인터넷 주소)에서만 접속 가능"하도록 제한. 회사 네트워크에서만 사용 가능하게 설정</td>
+</tr>
+<tr>
+<td><strong>테넌트 제한</strong></td>
+<td>직원이 다른 회사의 Claude 워크스페이스에 접근하지 못하도록 네트워크 수준에서 차단</td>
+</tr>
+<tr>
+<td><strong>세션 보안</strong></td>
+<td>일정 시간 안 쓰면 자동 로그아웃, 다시 비밀번호 입력 요구</td>
+</tr>
+<tr>
+<td><strong>데이터 학습 미사용</strong></td>
+<td>직원들이 Claude에 입력한 내용이 AI 모델 학습에 절대 사용되지 않음 (기본 설정)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>참고 문서</strong>: <a href="https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting">IP 허용목록</a>, <a href="https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions">테넌트 제한</a></p>
+<h3 id="24-connectors">2.4 외부 도구 연결 (Connectors)</h3>
+<blockquote>
+<p>💡 "Connector"란? Claude가 다른 업무 도구의 정보를 읽어오거나 행동할 수 있게 해주는 연결 통로입니다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>종류</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>기본 제공 커넥터</strong></td>
+<td>Google Drive, GitHub, Slack, M365 등 바로 쓸 수 있는 연결 (설정만 하면 됨)</td>
+</tr>
+<tr>
+<td><strong>커스텀 커넥터</strong></td>
+<td>회사 내부 시스템용으로 직접 개발하는 연결 (개발 필요)</td>
+</tr>
+<tr>
+<td><strong>데스크톱 확장</strong></td>
+<td>PC에 설치하는 형태의 커넥터</td>
+</tr>
+<tr>
+<td><strong>인터랙티브 커넥터</strong></td>
+<td>정보를 읽는 것뿐 아니라, 외부 도구에서 행동도 가능 (예: Jira 티켓 생성)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>참고 문서</strong>: <a href="https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp">기본 커넥터</a>, <a href="https://support.claude.com/en/articles/11503834-building-custom-connectors-via-remote-mcp-servers">커스텀 커넥터 개발</a></p>
+<hr />
+<h2 id="3">3. 배포 가이드 (어떻게 도입하나요?)</h2>
+<p>Anthropic이 권장하는 4단계 배포 방법론입니다.</p>
+<h3 id="phase-1-it">Phase 1: 기술 설정 (IT팀이 시스템을 준비하는 단계)</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>왜 필요한가요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SSO 구성 및 테스트</td>
+<td>직원들이 회사 계정으로 바로 로그인할 수 있게</td>
+</tr>
+<tr>
+<td>2</td>
+<td>도메인 캡처 활성화</td>
+<td>@회사.com 직원이 자동으로 올바른 워크스페이스로</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SSO 강제 적용</td>
+<td>개인 계정이 아닌 회사 계정으로만 접속하도록 강제</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SCIM 연동</td>
+<td>입사/퇴사가 Claude에 자동 반영되도록</td>
+</tr>
+<tr>
+<td>5</td>
+<td>보안 검토</td>
+<td>IT/보안팀이 "이거 우리 보안 기준에 맞나?" 확인</td>
+</tr>
+<tr>
+<td>6</td>
+<td>데이터 보존 정책</td>
+<td>대화 기록을 얼마나 보관할지 결정 (1일~무기한)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>감사 로그 설정</td>
+<td>"누가 언제 뭘 했는지" 기록이 남도록 구성</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Connectors 연결</td>
+<td>필요한 업무 도구(드라이브, 깃헙 등) 연결</td>
+</tr>
+<tr>
+<td>9</td>
+<td>관리자 지정</td>
+<td>누가 전체 관리자인지, 누가 일반 관리자인지 역할 배정</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Claude Code 설정</td>
+<td>개발자용 코딩 기능 활성화 및 예산 한도 설정</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2">Phase 2: 변화 관리 &amp; 런칭 (사람들이 쓰게 만드는 단계)</h3>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성공 지표 정의</td>
+<td>"도입 성공"을 어떻게 측정할지 숫자로 정함. 예: 70%가 매주 사용, 주 3시간 절감</td>
+</tr>
+<tr>
+<td>챔피언 선정</td>
+<td>부서마다 "AI 잘 쓰는 선구자" 2~3명을 뽑아 먼저 교육하고, 이 사람들이 동료를 도움</td>
+</tr>
+<tr>
+<td>런칭 커뮤니케이션</td>
+<td>2주 전 예고 → 런칭일 공지 → 1주 후 팁 공유 → 이후 정기 뉴스레터</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-3">Phase 3: 교육 (직원들이 잘 쓸 수 있게 가르치는 단계)</h3>
+<table>
+<thead>
+<tr>
+<th>프로그램</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전사 기초 교육 (101)</td>
+<td>30~60분 워크숍. "이렇게 생겼고, 이렇게 질문하면 됩니다"</td>
+</tr>
+<tr>
+<td>부서별 맞춤 교육</td>
+<td>"마케팅팀은 이렇게", "개발팀은 이렇게" 실무 중심 교육</td>
+</tr>
+<tr>
+<td>Office Hours</td>
+<td>매주 정해진 시간에 자유롭게 질문하는 시간</td>
+</tr>
+<tr>
+<td>온라인 자습</td>
+<td><a href="https://anthropic.skilljar.com/">Anthropic Academy</a>에서 자기 속도로 학습</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-4">Phase 4: 확산 (더 많은 팀으로 넓히는 단계)</h3>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>팀 확장</td>
+<td>파일럿 성공 후, 다른 부서로 점진적 확대</td>
+</tr>
+<tr>
+<td>효과 측정</td>
+<td>실제로 시간이 절감됐는지, 업무 품질이 좋아졌는지 측정</td>
+</tr>
+<tr>
+<td>기능 확대</td>
+<td>기본 대화 → 검색 → 코딩 → 자동화 순으로 단계적 도입</td>
+</tr>
+<tr>
+<td>규칙 재점검</td>
+<td>사용자 늘어나면 보안 정책, 비용 한도를 다시 점검</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. 거버넌스 &amp; 컴플라이언스 (규칙과 규정 준수)</h2>
+<blockquote>
+<p>💡 "거버넌스"란? "AI를 안전하고 규정에 맞게 쓰기 위한 규칙과 관리 체계"입니다.
+💡 "컴플라이언스"란? "법률이나 업계 규정을 지키고 있음을 증명하는 것"입니다.</p>
+</blockquote>
+<h3 id="41">4.1 데이터 보호 — 고객이 가장 궁금해하는 부분</h3>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>답변</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>우리 데이터로 AI를 학습하나요?</td>
+<td><strong>아니요.</strong> 기본적으로 사용하지 않습니다</td>
+</tr>
+<tr>
+<td>대화 기록은 얼마나 보관되나요?</td>
+<td>회사가 직접 설정 (1일부터 무기한까지)</td>
+</tr>
+<tr>
+<td>데이터 삭제를 요청할 수 있나요?</td>
+<td>네. 삭제 프로세스가 있습니다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2 누가 뭘 할 수 있나요? (역할과 권한)</h3>
+<table>
+<thead>
+<tr>
+<th>역할</th>
+<th>할 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary Owner</strong> (최고 관리자)</td>
+<td>모든 설정 변경, 결제 관리, 소유권 이전</td>
+</tr>
+<tr>
+<td><strong>Owner</strong> (관리자)</td>
+<td>멤버 초대/삭제, 설정 변경, 감사 로그 열람</td>
+</tr>
+<tr>
+<td><strong>Member</strong> (일반 사용자)</td>
+<td>할당된 기능만 사용</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43">4.3 감사와 모니터링 — "누가 뭘 했는지 추적"</h3>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audit Logs</strong> (감사 로그)</td>
+<td>모든 사용자 활동이 자동 기록됨. "누가, 언제, 뭘 했는지" 확인 가능</td>
+</tr>
+<tr>
+<td><strong>Compliance API</strong></td>
+<td>회사의 보안 도구(DLP, eDiscovery 등)와 연동하여 자동으로 데이터를 모니터링</td>
+</tr>
+<tr>
+<td><strong>OpenTelemetry</strong></td>
+<td>시스템 성능과 활동을 실시간 모니터링하는 기술</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44">4.4 보안 인증 — "우리 보안 괜찮아요"를 증명하는 인증서</h3>
+<table>
+<thead>
+<tr>
+<th>인증</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOC 2 Type II</td>
+<td>"보안·가용성·기밀성을 체계적으로 관리하고 있다"는 독립 감사 인증</td>
+</tr>
+<tr>
+<td>ISO 27001</td>
+<td>국제 정보보안 관리 표준 인증</td>
+</tr>
+<tr>
+<td>GDPR, CCPA</td>
+<td>유럽/캘리포니아 개인정보보호법 준수</td>
+</tr>
+<tr>
+<td>HIPAA-ready</td>
+<td>미국 의료정보 보호법 준수 가능 (BAA 계약 체결 가능)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>참고</strong>: <a href="https://trust.anthropic.com/">Trust Center</a>, <a href="https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans">HIPAA Plans</a></p>
+<hr />
+<h2 id="5">5. 통합 (다른 업무 도구와 연결하기)</h2>
+<h3 id="51">5.1 바로 쓸 수 있는 연결 (기본 제공)</h3>
+<table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>Claude에서 할 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Drive</strong></td>
+<td>드라이브 파일을 검색하고, 대화에서 바로 참조</td>
+</tr>
+<tr>
+<td><strong>GitHub</strong></td>
+<td>코드 저장소 탐색, PR(코드 리뷰 요청) 확인, 이슈 관리</td>
+</tr>
+<tr>
+<td><strong>Slack</strong></td>
+<td>Claude를 슬랙 채널에 추가하여 팀과 함께 사용</td>
+</tr>
+<tr>
+<td><strong>Microsoft 365</strong></td>
+<td>아웃룩 이메일, 원드라이브 파일, 팀즈 등 연결</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 우리 회사만의 연결 (커스텀)</h3>
+<ul>
+<li><strong>Remote MCP Server</strong>: 회사 내부 시스템(ERP, CRM 등)용 커넥터를 직접 개발</li>
+<li><strong>Desktop Extensions</strong>: PC에 설치하는 형태로 로컬 도구와 연결</li>
+</ul>
+<h3 id="53">5.3 자동화 기능</h3>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skills</strong></td>
+<td>"이 작업은 항상 이렇게 해줘"라는 지침 세트. Claude에게 반복 업무를 가르치는 것</td>
+</tr>
+<tr>
+<td><strong>Cowork</strong></td>
+<td>AI가 직접 파일 생성, 코드 실행, 복잡한 작업을 여러 단계에 걸쳐 자동 처리</td>
+</tr>
+<tr>
+<td><strong>Enterprise Search</strong></td>
+<td>연결된 회사 문서에서 조직에 특화된 답변을 검색·생성</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6">6. 비용 관리</h2>
+<h3 id="61">6.1 과금 방식 요약</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기본 시트 비용</td>
+<td>1인당 월 $22 (연간 계약)</td>
+</tr>
+<tr>
+<td>사용량 비용</td>
+<td>많이 쓰면 추가 과금 (API 사용량 기반)</td>
+</tr>
+<tr>
+<td>지출 한도</td>
+<td>관리자가 "이 이상은 과금 안 되게" 설정 가능 (기본값: $0 = 무제한)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62">6.2 어떻게 비용을 확인하나요?</h3>
+<ul>
+<li><strong>Admin Dashboard</strong>: 누가 얼마나 쓰고 있는지 한눈에 확인</li>
+<li><strong>Claude Code Analytics</strong>: 개발자 코딩 에이전트 사용량 별도 확인</li>
+<li><strong>Spend Limits</strong>: 팀별/개인별 지출 상한 설정</li>
+</ul>
+<h3 id="63">6.3 비용을 아끼려면?</h3>
+<ul>
+<li>처음엔 50~100명으로 시작해서 효과를 확인한 후 확대</li>
+<li>Claude Code는 실제 개발자에게만 할당 (비개발자에게는 Chat 시트면 충분)</li>
+<li>분기마다 사용량 분석 → 안 쓰는 시트 회수 또는 등급 변경</li>
+</ul>
+<hr />
+<h2 id="7">7. 어떤 부서에서 어떻게 쓸 수 있나요?</h2>
+<h3 id="71">7.1 부서별 활용 예시</h3>
+<table>
+<thead>
+<tr>
+<th>부서</th>
+<th>이렇게 쓸 수 있어요</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>개발팀</strong></td>
+<td>코드 리뷰 요청, 버그 원인 분석, 기술 문서 자동 작성, 레거시 코드 마이그레이션 계획</td>
+</tr>
+<tr>
+<td><strong>마케팅</strong></td>
+<td>블로그/SNS 콘텐츠 초안, 캠페인 성과 분석, 경쟁사 리서치 정리</td>
+</tr>
+<tr>
+<td><strong>영업</strong></td>
+<td>고객 이메일 초안, 제안서 작성, 산업 동향 리서치</td>
+</tr>
+<tr>
+<td><strong>제품기획</strong></td>
+<td>기능 요구사항 문서(PRD) 작성, 사용자 피드백 분석, 경쟁 제품 비교</td>
+</tr>
+<tr>
+<td><strong>HR</strong></td>
+<td>채용 공고 작성, 사내 정책 문서 초안, 면접 질문 준비</td>
+</tr>
+<tr>
+<td><strong>보안</strong></td>
+<td>보안 취약점 보고서 분석, 인시던트 대응 절차 정리</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72">7.2 산업별 특화 기능</h3>
+<table>
+<thead>
+<tr>
+<th>산업</th>
+<th>사용 예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>금융</strong></td>
+<td>투자 리서치, 재무 모델링, 투자 메모 작성 (FactSet, Moody's 커넥터 제공)</td>
+</tr>
+<tr>
+<td><strong>생명과학</strong></td>
+<td>논문 검색·요약, 임상 연구 문서 작성 (PubMed, Benchling 커넥터 제공)</td>
+</tr>
+<tr>
+<td><strong>교육</strong></td>
+<td>학습 관리 시스템(LMS) 연동, 학생 개인정보 보호(FERPA) 준수</td>
+</tr>
+<tr>
+<td><strong>비영리</strong></td>
+<td>후원자 관리(Benevity, Blackbaud 커넥터)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-poc">8. PoC 템플릿 (시범 운영 계획표)</h2>
+<blockquote>
+<p>💡 "PoC(Proof of Concept)"란? "본격 도입 전에 소규모로 먼저 테스트해보는 것"입니다.
+"이 도구가 우리 회사에 정말 도움이 되는지?" 확인하는 시범 운영이에요.</p>
+</blockquote>
+<h3 id="81">8.1 기본 정보</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>목적</td>
+<td>"Claude Enterprise가 우리 회사에 맞는지" 검증</td>
+</tr>
+<tr>
+<td>기간</td>
+<td>2주 또는 4주</td>
+</tr>
+<tr>
+<td>참여 인원</td>
+<td>50~100명 (특정 부서 또는 팀 단위)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-poc-2">8.2 빠른 PoC (2주)</h3>
+<table>
+<thead>
+<tr>
+<th>주차</th>
+<th>뭘 하나요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1주차</strong></td>
+<td>기술 설정(SSO, 보안), 테스트 그룹 초대, 기본 교육 진행</td>
+</tr>
+<tr>
+<td><strong>2주차</strong></td>
+<td>실제 업무에 활용, 피드백 수집, 효과 측정, "도입할까 말까" 판단</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-poc-4">8.3 충분한 PoC (4주)</h3>
+<table>
+<thead>
+<tr>
+<th>주차</th>
+<th>뭘 하나요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1주차</strong></td>
+<td>기술 설정 (SSO, SCIM, 보안, 커넥터 연결)</td>
+</tr>
+<tr>
+<td><strong>2주차</strong></td>
+<td>참여자 온보딩, 기초 교육, 궁금한 점 해소</td>
+</tr>
+<tr>
+<td><strong>3주차</strong></td>
+<td>심화 활용 (코딩 에이전트, 자동화, 부서 맞춤 워크숍)</td>
+</tr>
+<tr>
+<td><strong>4주차</strong></td>
+<td>효과 측정, 설문조사, 결과 보고서 작성, 전사 확대 계획</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84">8.4 성공/실패를 어떻게 판단하나요?</h3>
+<table>
+<thead>
+<tr>
+<th>측정 항목</th>
+<th>목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>매주 실제로 쓰는 사람 비율</td>
+<td>참여자의 70% 이상</td>
+</tr>
+<tr>
+<td>1인당 주간 사용 횟수</td>
+<td>25회 이상</td>
+</tr>
+<tr>
+<td>고급 기능 사용 비율</td>
+<td>활성 사용자의 40% 이상</td>
+</tr>
+<tr>
+<td>사용자 만족도</td>
+<td>5점 만점에 4점 이상</td>
+</tr>
+<tr>
+<td>시간 절감 효과</td>
+<td>주당 3시간 이상</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85-poc">8.5 PoC 끝나면 뭘 내놓나요?</h3>
+<ul>
+<li>기술 설정 완료 보고서</li>
+<li>사용자 피드백 요약</li>
+<li>숫자로 보는 효과 (대시보드 스냅샷)</li>
+<li>"도입한다/안 한다" 판단 보고서 + 전사 확대 계획</li>
+</ul>
+<hr />
+<h2 id="9-faq">9. FAQ &amp; 트러블슈팅 (자주 묻는 질문 &amp; 문제 해결)</h2>
+<h3 id="91">9.1 도입 전 자주 묻는 질문</h3>
+<p><strong>Q: 직원이 입력한 내용으로 AI가 학습하나요?</strong></p>
+<blockquote>
+<p>A: 아니요. Claude Enterprise에서는 기본적으로 조직 데이터를 모델 학습에 사용하지 않습니다. 이건 계약에도 명시되어 있습니다.</p>
+</blockquote>
+<p><strong>Q: 의료/금융처럼 규제가 심한 산업에서도 쓸 수 있나요?</strong></p>
+<blockquote>
+<p>A: 네. HIPAA(의료정보보호법) 준수 가능하며, BAA(사업관계자 계약)도 체결할 수 있습니다. SOC 2, ISO 27001 인증도 보유.</p>
+</blockquote>
+<p><strong>Q: 처음에 SSO 없이도 시작할 수 있나요?</strong></p>
+<blockquote>
+<p>A: 네. 초기에는 이메일 초대로 시작할 수 있습니다. 하지만 본격 배포 시에는 SSO+SCIM을 반드시 구성하세요.</p>
+</blockquote>
+<p><strong>Q: Claude Code를 쓰려면 추가 비용이 드나요?</strong></p>
+<blockquote>
+<p>A: 시트 종류에 따라 다릅니다. Chat+Code 시트 또는 Claude Enterprise 시트가 필요하고, 사용량에 따라 추가 과금됩니다.</p>
+</blockquote>
+<h3 id="92">9.2 설정할 때 흔히 겪는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSO 로그인이 안 돼요</td>
+<td>회사 인증 시스템 설정이 Claude와 안 맞음</td>
+<td>ACS URL, Entity ID가 맞는지, 인증서가 만료 안 됐는지 확인</td>
+</tr>
+<tr>
+<td>SCIM 동기화가 안 돼요</td>
+<td>회사 인증 시스템에서 Claude SCIM 앱에 그룹을 안 넣었음</td>
+<td>IdP(Okta, Azure AD 등)에서 SCIM 앱에 대상 그룹 할당</td>
+</tr>
+<tr>
+<td>Claude Code가 안 열려요</td>
+<td>코딩 기능이 안 되는 시트(Chat-only)가 배정됨</td>
+<td>관리자에게 Chat+Code 시트로 변경 요청</td>
+</tr>
+<tr>
+<td>커넥터 연결이 끊겨요</td>
+<td>OAuth 인증 토큰 만료 또는 권한 부족</td>
+<td>커넥터 재인증, 필요한 권한(scope) 확인</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93">9.3 사용 중 문제 해결</h3>
+<p><strong>Claude Code 로그인 문제:</strong>
+1. 다른 계정으로 되어 있다면: <code>/logout</code> 입력 후 <code>/login</code> 다시 실행
+2. Enterprise 옵션이 안 보인다면: <code>claude update</code> 실행 → 터미널 재시작
+3. API 키 방식에서 전환: <code>/logout</code> → <code>/login</code> → "Claude account with subscription" 선택</p>
+<p><strong>"사용량 초과" 메시지가 떠요:</strong>
+- 관리자에게 문의하여 Spend Limits(지출 한도) 확인
+- 필요 시 한도 상향 요청
+- 참고: <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">사용량 관리 모범사례</a></p>
+<hr />
+<h2 id="10">10. 참고 자료 모음</h2>
+<h3 id="_1">공식 문서</h3>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>관리자 배포 가이드 (핵심!)</td>
+<td>https://claude.com/resources/tutorials/claude-enterprise-administrator-guide</td>
+</tr>
+<tr>
+<td>Enterprise 플랜 소개</td>
+<td>https://claude.com/solutions/enterprise</td>
+</tr>
+<tr>
+<td>Claude Code 배포 가이드</td>
+<td>https://code.claude.com/docs/en/third-party-integrations</td>
+</tr>
+<tr>
+<td>보안·신뢰 센터</td>
+<td>https://trust.anthropic.com/</td>
+</tr>
+<tr>
+<td>도움말 센터</td>
+<td>https://support.claude.com/</td>
+</tr>
+<tr>
+<td>개발자 문서</td>
+<td>https://docs.claude.com/</td>
+</tr>
+<tr>
+<td>릴리스 노트 (새 기능 안내)</td>
+<td>https://support.claude.com/en/articles/12138966-release-notes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">교육 자료</h3>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anthropic Academy (온라인 학습)</td>
+<td>https://anthropic.skilljar.com/</td>
+</tr>
+<tr>
+<td>프롬프트 엔지니어링 가이드</td>
+<td>https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering</td>
+</tr>
+<tr>
+<td>Claude Code 영상 튜토리얼</td>
+<td>https://anthropic.skilljar.com/claude-code-in-action</td>
+</tr>
+<tr>
+<td>Claude Code 모범 사례</td>
+<td>https://www.anthropic.com/engineering/claude-code-best-practices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">도움이 필요할 때</h3>
+<ul>
+<li>고객 지원: https://support.claude.com/</li>
+<li>지원 요청 방법: https://support.claude.com/en/articles/9015913-how-to-get-support</li>
+</ul>
+</div>
+</body>
+</html>

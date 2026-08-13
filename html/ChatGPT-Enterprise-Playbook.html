@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Enterprise 플레이북</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0; padding: 0;
+    background: #ffffff; color: #2d3748;
+    font-size: 15px; line-height: 1.8;
+  }
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: #1e293b; padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .top-bar nav {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; gap: 0;
+  }
+  .top-bar a {
+    display: block; padding: 14px 22px;
+    color: #cbd5e1; text-decoration: none;
+    font-size: 0.88em; font-weight: 500;
+    letter-spacing: 0.3px; transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  .top-bar a:hover { color: #ffffff; background: #334155; border-bottom-color: #60a5fa; }
+  .top-bar a.active { color: #ffffff; border-bottom-color: #3b82f6; background: #334155; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 40px 80px; }
+  h1 { font-size: 2em; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; letter-spacing: -0.5px; }
+  h2 { font-size: 1.45em; font-weight: 700; color: #1e293b; margin: 52px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+  h3 { font-size: 1.15em; font-weight: 700; color: #334155; margin: 32px 0 12px; }
+  h4 { font-size: 1em; font-weight: 600; color: #475569; margin: 24px 0 8px; }
+  p { margin: 12px 0; color: #374151; }
+  table {
+    border-collapse: separate; border-spacing: 0;
+    width: 100%; margin: 20px 0; font-size: 0.88em;
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  th {
+    background: #f8fafc; color: #1e293b;
+    font-weight: 700; padding: 12px 16px;
+    text-align: left; border-bottom: 2px solid #e2e8f0;
+    font-size: 0.92em;
+  }
+  td { padding: 11px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  code {
+    background: #f1f5f9; padding: 2px 7px;
+    border-radius: 4px; font-size: 0.88em;
+    font-family: 'SF Mono', 'Fira Code', Menlo, monospace;
+    color: #be185d;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0;
+    padding: 20px 24px; border-radius: 10px;
+    overflow-x: auto; font-size: 0.84em;
+    line-height: 1.6; margin: 20px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+  blockquote {
+    border-left: 4px solid #3b82f6; margin: 20px 0;
+    padding: 14px 20px; background: #eff6ff;
+    border-radius: 0 8px 8px 0; color: #1e40af; font-size: 0.93em;
+  }
+  ul, ol { padding-left: 24px; margin: 12px 0; }
+  li { margin: 6px 0; color: #374151; }
+  a { color: #2563eb; text-decoration: none; font-weight: 500; }
+  a:hover { color: #1d4ed8; text-decoration: underline; }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 40px 0; }
+  strong { color: #1e293b; font-weight: 700; }
+  @media (max-width: 768px) {
+    .container { padding: 24px 16px 60px; }
+    .top-bar nav { flex-wrap: wrap; }
+    .top-bar a { padding: 10px 14px; font-size: 0.82em; }
+    h1 { font-size: 1.5em; }
+    table { font-size: 0.8em; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <nav>
+    <a href="Claude-Enterprise-Playbook.html" >Claude Enterprise</a>
+    <a href="Gemini-Enterprise-Playbook.html" >Gemini Enterprise</a>
+    <a href="ChatGPT-Enterprise-Playbook.html" class="active">ChatGPT Enterprise</a>
+    <a href="Enterprise-AI-Comparison.html" >3제품 비교</a>
+  </nav>
+</div>
+<div class="container">
+<h1 id="chatgpt-enterprise">ChatGPT Enterprise 파트너 아키텍트 플레이북</h1>
+<blockquote>
+<p>작성 기준: OpenAI 공식 Help Center (2026년 8월 기준)
+대상: ChatGPT Enterprise 도입 고객을 상대로 아키텍팅 및 구축 업무를 수행하는 파트너 아키텍트
+💡 이 문서는 AI나 IT에 익숙하지 않은 분도 이해할 수 있도록 주요 용어를 풀어서 설명합니다.</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 제품 개요</h2>
+<h3 id="11-chatgpt-enterprise">1.1 ChatGPT Enterprise란?</h3>
+<p>ChatGPT Enterprise는 <strong>OpenAI가 만든 "회사 전용 ChatGPT"</strong>입니다.</p>
+<p>개인용 ChatGPT와 뭐가 다르냐면:
+- 직원이 입력한 내용이 AI 학습에 <strong>사용되지 않습니다</strong>
+- 관리자가 "누가 무엇을 쓸 수 있는지" <strong>중앙에서 통제</strong>할 수 있습니다
+- 보안 규정을 지키기 위한 <strong>감사, 암호화, 접근 제한</strong> 기능이 있습니다
+- 기본 모델에 대해 <strong>사실상 무제한</strong> 메시지를 보낼 수 있습니다</p>
+<blockquote>
+<p>비유: 개인 ChatGPT가 "동네 카페에서 혼자 쓰는 AI"라면, Enterprise는 "회사 건물 안에 설치된, 보안 카드 찍고 들어가는 AI 회의실"입니다.</p>
+</blockquote>
+<h3 id="12">1.2 무엇이 포함되나요?</h3>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Work</strong></td>
+<td>AI가 리서치, 분석, 보고서 작성을 해주는 에이전트. PC에서(Local) 또는 클라우드에서(Cloud) 작업</td>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td>개발자용 코딩 에이전트. 코드를 읽고, 쓰고, 리뷰하고, 개선</td>
+</tr>
+<tr>
+<td><strong>GPTs</strong></td>
+<td>"나만의 맞춤 AI"를 만드는 기능. 특정 업무에 특화된 AI를 코딩 없이 제작</td>
+</tr>
+<tr>
+<td><strong>Apps</strong></td>
+<td>외부 서비스(GitHub, Slack 등)를 ChatGPT에 연결하는 앱</td>
+</tr>
+<tr>
+<td><strong>Company Knowledge</strong></td>
+<td>회사 문서/데이터를 ChatGPT에 연결하여 "우리 회사에 대한 질문"에 답하게 만드는 기능</td>
+</tr>
+<tr>
+<td><strong>Deep Research</strong></td>
+<td>AI가 웹을 심층 검색하여 긴 보고서를 자동 작성</td>
+</tr>
+<tr>
+<td><strong>Projects</strong></td>
+<td>대화를 주제별/고객별/프로젝트별로 정리하는 폴더 기능</td>
+</tr>
+<tr>
+<td><strong>Workspace Agents</strong></td>
+<td>회사 전용 AI 에이전트를 만들어 Slack 등에 배포</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13">1.3 시트(좌석) 종류</h3>
+<table>
+<thead>
+<tr>
+<th>시트</th>
+<th>뭘 쓸 수 있나요?</th>
+<th>요금 방식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard ChatGPT Seat</strong></td>
+<td>ChatGPT 전체 + GPTs + Apps + Work + Codex</td>
+<td>월 고정비 + 초과 사용 시 크레딧 과금</td>
+</tr>
+<tr>
+<td><strong>Codex Seat</strong></td>
+<td>Codex(코딩 에이전트)만 사용 가능 (ChatGPT 접근 불가)</td>
+<td>고정비 없음, 사용한 만큼만 크레딧 과금</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 "크레딧"이란? 사용량을 측정하는 포인트입니다. AI가 처리한 텍스트(토큰) 양에 따라 크레딧이 소비됩니다.</p>
+</blockquote>
+<h3 id="14-ai">1.4 AI 모델 선택</h3>
+<p>사용자는 답변의 "깊이"를 선택할 수 있습니다:</p>
+<table>
+<thead>
+<tr>
+<th>레벨</th>
+<th>언제 쓰나요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Instant</strong></td>
+<td>간단한 질문, 빠른 답이 필요할 때</td>
+</tr>
+<tr>
+<td><strong>Medium</strong></td>
+<td>분석이 좀 필요한 일반 업무</td>
+</tr>
+<tr>
+<td><strong>High</strong></td>
+<td>복잡한 다단계 문제 해결</td>
+</tr>
+<tr>
+<td><strong>Extra High</strong></td>
+<td>아주 어려운 문제에 최대 사고력 투입</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>기본 모델은 <strong>사실상 무제한</strong> 사용 가능 (단, 남용 방지 가드레일 있음)</p>
+</blockquote>
+<p><strong>참고 문서</strong>: <a href="https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-limits">Models &amp; Limits</a></p>
+<hr />
+<h2 id="2">2. 아키텍처 (시스템 구조)</h2>
+<h3 id="21">2.1 전체 흐름 (큰 그림)</h3>
+<pre><code>[회사 (Tenant = 최상위 관리 단위)]
+    └── [워크스페이스 (= 실제 업무 공간)]
+            ├── 직원들 (Standard Seat / Codex Seat)
+            ├── 그룹 (팀별 묶음)
+            ├── 역할 (누가 뭘 할 수 있는지)
+            ├── GPTs (맞춤 AI 도구)
+            ├── Apps (외부 서비스 연결)
+            ├── Company Knowledge (회사 지식)
+            ├── Work (리서치/분석 에이전트)
+            └── Codex (코딩 에이전트)
+
+[로그인 흐름]
+    직원 → 회사 SSO(예: Okta) → ChatGPT Enterprise 워크스페이스
+</code></pre>
+<blockquote>
+<p>💡 <strong>"Tenant(테넌트)"란?</strong> 회사 전체를 대표하는 최상위 관리 단위입니다. 하나의 Tenant 아래에 여러 워크스페이스가 있을 수 있습니다.</p>
+</blockquote>
+<h3 id="22">2.2 로그인과 사용자 관리</h3>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Admin Console</strong></td>
+<td>테넌트(회사) 수준의 인증 설정을 관리하는 관리자 화면</td>
+</tr>
+<tr>
+<td><strong>도메인 인증</strong></td>
+<td>"이 도메인(@회사.com)은 진짜 우리 회사 거예요"라고 등록하는 것</td>
+</tr>
+<tr>
+<td><strong>SSO</strong></td>
+<td>회사 계정으로 한 번 로그인하면 ChatGPT도 바로 접속되는 방식</td>
+</tr>
+<tr>
+<td><strong>Directory Sync (SCIM)</strong></td>
+<td>회사 인사 시스템과 자동 연동. 입사→자동 계정 생성, 퇴사→자동 삭제</td>
+</tr>
+<tr>
+<td><strong>JIT</strong></td>
+<td>처음 로그인할 때 자동으로 계정이 만들어지는 방식</td>
+</tr>
+</tbody>
+</table>
+<p><strong>핵심 권장</strong>: 많은 직원을 초대하기 <strong>전에</strong> SSO와 SCIM을 먼저 설정하세요!</p>
+<p><strong>참고 문서</strong>: <a href="https://help.openai.com/en/articles/10468051">SSO</a>, <a href="https://help.openai.com/en/articles/10011769">SCIM</a>, <a href="https://help.openai.com/en/articles/12289294">Global Admin Console</a></p>
+<h3 id="23">2.3 역할과 권한</h3>
+<table>
+<thead>
+<tr>
+<th>역할</th>
+<th>뭘 할 수 있나요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Workspace Owner</strong></td>
+<td>모든 걸 할 수 있는 최고 관리자 (결제, 설정, 소유권)</td>
+</tr>
+<tr>
+<td><strong>Workspace Admin</strong></td>
+<td>사용자 관리, 그룹 설정, 분석 열람, 앱 접근 제어</td>
+</tr>
+<tr>
+<td><strong>Analytics Viewer</strong></td>
+<td>사용량 통계만 볼 수 있는 읽기 전용</td>
+</tr>
+<tr>
+<td><strong>Custom Roles</strong></td>
+<td>"우리 회사만의 역할"을 직접 만들기 (예: GPT빌더, 보안검토자)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>"그룹"이란?</strong> 부서나 팀 단위로 사람을 묶어놓고, 그룹에 역할을 한 번에 부여하는 방식. 일일이 개인별로 설정할 필요 없음.</p>
+</blockquote>
+<h3 id="24">2.4 보안 기능</h3>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IP 허용목록</strong></td>
+<td>"이 IP에서만 접속 가능"으로 제한 (회사 네트워크만)</td>
+</tr>
+<tr>
+<td><strong>Lockdown Mode</strong></td>
+<td>웹 검색, 브라우징 등 외부 접근 기능을 완전 차단 (고보안 팀용)</td>
+</tr>
+<tr>
+<td><strong>EKM (Enterprise Key Management)</strong></td>
+<td>데이터 암호화 열쇠를 우리 회사가 직접 관리</td>
+</tr>
+<tr>
+<td><strong>Data Residency</strong></td>
+<td>데이터가 특정 지역(국가)에만 저장되도록 설정</td>
+</tr>
+<tr>
+<td><strong>Inference Residency</strong></td>
+<td>AI 추론(답변 생성)도 특정 지역에서만 실행</td>
+</tr>
+<tr>
+<td><strong>Intune 모바일 관리</strong></td>
+<td>Microsoft Intune으로 모바일 접근 통제</td>
+</tr>
+<tr>
+<td><strong>데이터 학습 미사용</strong></td>
+<td>직원 입력 데이터를 모델 학습에 절대 사용하지 않음</td>
+</tr>
+</tbody>
+</table>
+<p><strong>참고 문서</strong>: <a href="https://help.openai.com/en/articles/12111596">IP 허용목록</a>, <a href="https://help.openai.com/en/articles/20001061">Lockdown Mode</a>, <a href="https://help.openai.com/en/articles/20000943">EKM</a>, <a href="https://help.openai.com/en/articles/9903489">Data Residency</a></p>
+<hr />
+<h2 id="3">3. 배포 가이드 (어떻게 도입하나요?)</h2>
+<p>OpenAI가 권장하는 9단계 체크리스트 기반입니다.</p>
+<h3 id="phase-1">Phase 1: 기본 설정 (뼈대 잡기)</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>역할·시트 결정</td>
+<td>"누가 Owner? 누가 Admin? 누구한테 어떤 시트 줄까?"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>도메인 인증</td>
+<td>"이 도메인은 우리 회사 겁니다" 등록</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SSO + SCIM 구성</td>
+<td>회사 로그인 시스템 연결 + 자동 사용자 동기화</td>
+</tr>
+<tr>
+<td>4</td>
+<td>그룹 + 역할 만들기</td>
+<td>부서별 그룹 만들고, 각 그룹에 권한 부여</td>
+</tr>
+<tr>
+<td>5</td>
+<td>워크스페이스 설정</td>
+<td>이름, 모양, AI 사용 정책, 안내 메시지 설정</td>
+</tr>
+<tr>
+<td>6</td>
+<td>모델 기본값 설정</td>
+<td>처음 대화 시작할 때 어떤 모델/추론 수준으로 할지</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2">Phase 2: 기능 켜기</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Apps/GPTs 활성화</td>
+<td>어떤 외부 앱을 쓸 수 있게 할지, 누구에게 GPT 제작을 허용할지</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Company Knowledge 연결</td>
+<td>회사 문서/데이터를 AI에 연결</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Work &amp; Codex 활성화</td>
+<td>리서치 에이전트와 코딩 에이전트를 어떤 팀에 열어줄지</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Workspace Agents 구성</td>
+<td>회사 전용 에이전트 만들기 (필요 시 Slack에 배포)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-3">Phase 3: 보안 설정</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>Compliance Logs 구성</td>
+<td>감사 로그를 회사 보안 도구(SIEM, DLP)와 연결</td>
+</tr>
+<tr>
+<td>12</td>
+<td>IP 허용목록</td>
+<td>회사 네트워크에서만 접속 가능하도록</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Lockdown Mode (필요 시)</td>
+<td>고보안 팀은 외부 접근 완전 차단</td>
+</tr>
+<tr>
+<td>14</td>
+<td>EKM (필요 시)</td>
+<td>암호화 키를 우리가 관리</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Data Residency (필요 시)</td>
+<td>데이터 저장 지역 지정</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-4">Phase 4: 모니터링 &amp; 확산</h3>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>분석 대시보드 확인</td>
+<td>누가 얼마나 쓰고 있는지 모니터링</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Impact Survey 설정</td>
+<td>"AI 덕분에 시간 절약됐나요?" 직원 설문</td>
+</tr>
+<tr>
+<td>18</td>
+<td>사용량 제어</td>
+<td>과도한 사용 방지 위한 알림/한도 설정</td>
+</tr>
+<tr>
+<td>19</td>
+<td>정기 리뷰</td>
+<td>분기마다 역할, 앱, 보안 설정 재점검</td>
+</tr>
+</tbody>
+</table>
+<p><strong>참고 문서</strong>: <a href="https://help.openai.com/en/articles/20001264-chatgpt-enterprise-admin-quickstart">Admin Quickstart</a></p>
+<hr />
+<h2 id="4">4. 거버넌스 &amp; 컴플라이언스</h2>
+<h3 id="41">4.1 데이터 보호</h3>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>답변</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>우리 데이터로 AI를 학습하나요?</td>
+<td><strong>아니요.</strong> Enterprise 데이터는 모델 학습에 사용되지 않습니다</td>
+</tr>
+<tr>
+<td>대화 기록은 어떻게 관리하나요?</td>
+<td>Compliance Logs Platform으로 30일간 보관. 더 오래 보관하려면 자체 시스템으로 다운로드</td>
+</tr>
+<tr>
+<td>데이터 삭제하면 어떻게 되나요?</td>
+<td>검색/인덱스에서 즉시 제거, 내부적으로 30일 이내 완전 삭제</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-compliance-platform">4.2 감사/보안 도구 연동 (Compliance Platform)</h3>
+<p>ChatGPT Enterprise는 <strong>20개 이상의 보안 도구</strong>와 연동됩니다:</p>
+<table>
+<thead>
+<tr>
+<th>분류</th>
+<th>대표 도구</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DLP (정보유출 방지)</td>
+<td>Microsoft Purview, Netskope, Forcepoint, Cyberhaven</td>
+</tr>
+<tr>
+<td>SIEM (보안 이벤트 관리)</td>
+<td>CrowdStrike, Palo Alto Networks, Zscaler</td>
+</tr>
+<tr>
+<td>eDiscovery (법적 증거 수집)</td>
+<td>Relativity, Global Relay, Smarsh</td>
+</tr>
+<tr>
+<td>AI 보안</td>
+<td>Tenable, TrojAI, Zenity, Enkrypt AI</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 이 파트너 생태계는 ChatGPT Enterprise의 큰 강점입니다. 이미 쓰고 있는 보안 도구와 바로 연결 가능!</p>
+</blockquote>
+<p><strong>참고 문서</strong>: <a href="https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers">Compliance Platform</a></p>
+<h3 id="43">4.3 사용 규칙 (이건 안 됩니다)</h3>
+<ul>
+<li>자동화 스크립트로 대량 데이터 추출 ❌</li>
+<li>계정을 다른 사람과 공유 ❌</li>
+<li>ChatGPT 접근을 재판매하거나 제3자 서비스 구동 ❌</li>
+</ul>
+<p>위반 시 일시 제한될 수 있으며, 오해라면 지원팀에 연락하여 해제 가능.</p>
+<h3 id="44">4.4 보안 인증</h3>
+<ul>
+<li>SOC 2 Type II</li>
+<li>Data Residency (데이터 상주) 지원</li>
+<li>Inference Residency (추론 상주) 지원</li>
+<li>Enterprise Key Management (고객 관리 암호화)</li>
+</ul>
+<hr />
+<h2 id="5">5. 통합 (다른 도구와 연결하기)</h2>
+<h3 id="51">5.1 외부 서비스 연결 방법</h3>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apps</strong></td>
+<td>OAuth(인증 방식)로 외부 서비스를 ChatGPT에 연결. 관리자가 허용 도메인 관리</td>
+</tr>
+<tr>
+<td><strong>Apps with Sync</strong></td>
+<td>외부 데이터를 ChatGPT 안으로 실시간 동기화</td>
+</tr>
+<tr>
+<td><strong>MCP Apps</strong></td>
+<td>개발자 모드에서 쓰는 고급 연결 방식</td>
+</tr>
+<tr>
+<td><strong>GPT Actions</strong></td>
+<td>GPT 안에서 외부 API를 호출하는 기능 (예: "이 GPT는 Jira에 티켓도 만들 수 있어요")</td>
+</tr>
+<tr>
+<td><strong>Company Knowledge</strong></td>
+<td>회사 문서를 업로드하면 ChatGPT가 그 내용으로 답변</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 주요 연동 대상</h3>
+<ul>
+<li><strong>GitHub Enterprise</strong>: 코드 저장소 연결 (전용 앱 템플릿 제공)</li>
+<li><strong>Slack</strong>: Workspace Agents를 슬랙에 배포</li>
+<li><strong>Microsoft 365</strong>: Outlook, Teams 등 연동</li>
+</ul>
+<h3 id="53">5.3 에이전트/자동화 기능</h3>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Work (Cloud)</strong></td>
+<td>AI가 클라우드에서 리서치·분석·보고서 작성을 자동으로 수행</td>
+</tr>
+<tr>
+<td><strong>Work (Local)</strong></td>
+<td>내 PC의 파일을 기반으로 작업 (데스크톱 앱 필요)</td>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td>코드를 읽고, 쓰고, 리뷰하는 코딩 전용 에이전트</td>
+</tr>
+<tr>
+<td><strong>Workspace Agents</strong></td>
+<td>우리 회사 맞춤 AI 에이전트를 만들어 전사에 배포</td>
+</tr>
+<tr>
+<td><strong>GPTs</strong></td>
+<td>특정 업무에 특화된 "미니 AI"를 코딩 없이 제작·공유</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6">6. 비용 관리</h2>
+<h3 id="61">6.1 과금 방식</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard Seat</td>
+<td>월 고정비 + 유연 과금(크레딧)</td>
+</tr>
+<tr>
+<td>Codex Seat</td>
+<td>고정비 없음! 쓴 만큼만 크레딧 과금</td>
+</tr>
+<tr>
+<td>유연 과금</td>
+<td>기본 포함량 초과 시, 토큰(AI가 처리한 텍스트 양) 기반 추가 비용</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62">6.2 비용 통제 방법</h3>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>주간 사용량 알림</strong></td>
+<td>"이번 주 이만큼 썼어요" 알림 (먼저 패턴 파악용)</td>
+</tr>
+<tr>
+<td><strong>하드 한도</strong></td>
+<td>"이 이상은 쓸 수 없어요" 강제 차단</td>
+</tr>
+<tr>
+<td><strong>역할별 예산</strong></td>
+<td>특정 역할(그룹)에만 예산 설정 가능</td>
+</tr>
+<tr>
+<td><strong>멤버 비용 가시성</strong></td>
+<td>직원 본인이 자기 사용량을 볼 수 있게 할지 말지</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 팁: 처음엔 "알림만" 설정해서 패턴을 파악한 후, 필요하면 하드 한도를 추가하세요.</p>
+</blockquote>
+<h3 id="63">6.3 모니터링</h3>
+<ul>
+<li><strong>Workspace Analytics</strong>: 채택률, 참여도, 기능별 사용량 대시보드</li>
+<li><strong>Impact Survey</strong>: "AI 덕분에 일이 나아졌나요?" 정기 설문</li>
+<li><strong>Usage Exports</strong>: 상세 데이터 내보내기</li>
+</ul>
+<p><strong>참고 문서</strong>: <a href="https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans">Flexible Pricing</a></p>
+<hr />
+<h2 id="7">7. 어떤 부서에서 어떻게 쓸 수 있나요?</h2>
+<h3 id="71">7.1 부서별 활용</h3>
+<table>
+<thead>
+<tr>
+<th>부서</th>
+<th>이렇게 쓸 수 있어요</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>개발팀</strong></td>
+<td>Codex로 코드 작성/리뷰/리팩토링, Deep Research로 기술 조사</td>
+</tr>
+<tr>
+<td><strong>마케팅</strong></td>
+<td>콘텐츠 초안, 캠페인 분석, 데이터 시각화</td>
+</tr>
+<tr>
+<td><strong>영업</strong></td>
+<td>제안서 작성, 고객 리서치, CRM 데이터 분석</td>
+</tr>
+<tr>
+<td><strong>법무</strong></td>
+<td>계약서 분석, 규정 조사, 법률 문서 초안</td>
+</tr>
+<tr>
+<td><strong>HR</strong></td>
+<td>채용 공고, 정책 문서, 교육 자료 작성</td>
+</tr>
+<tr>
+<td><strong>고객 지원</strong></td>
+<td>응답 템플릿 생성, FAQ 정리, 이슈 분류</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-work-codex">7.2 Work &amp; Codex 활용 시나리오</h3>
+<table>
+<thead>
+<tr>
+<th>뭘 하고 싶은데?</th>
+<th>어떤 도구?</th>
+<th>어떻게?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>레거시 코드 현대화</td>
+<td>Codex</td>
+<td>옛날 코드를 분석해서 새 프레임워크로 마이그레이션 계획 자동 생성</td>
+</tr>
+<tr>
+<td>시장 조사 보고서</td>
+<td>Work (Cloud)</td>
+<td>웹에서 정보 수집 → 정리 → 보고서 자동 완성</td>
+</tr>
+<tr>
+<td>스프레드시트 분석</td>
+<td>Work (Local)</td>
+<td>내 PC의 엑셀 파일을 AI가 분석하고 차트 생성</td>
+</tr>
+<tr>
+<td>코드 보안 점검</td>
+<td>Codex</td>
+<td>코드베이스 스캔 → 취약점 목록 + 수정 방안 제시</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-poc">8. PoC 템플릿 (시범 운영 계획표)</h2>
+<h3 id="81">8.1 기본 정보</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>목적</td>
+<td>"ChatGPT Enterprise가 우리 회사에 도움이 되는지" 검증</td>
+</tr>
+<tr>
+<td>기간</td>
+<td>2주 또는 4주</td>
+</tr>
+<tr>
+<td>전제 조건</td>
+<td>OpenAI와 Enterprise 계약 체결, 회사 도메인 소유</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-poc-2">8.2 빠른 PoC (2주)</h3>
+<table>
+<thead>
+<tr>
+<th>주차</th>
+<th>뭘 하나요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1주차</strong></td>
+<td>도메인 인증, SSO/SCIM 구성, 그룹/역할 설정, 파일럿 팀(20~50명) 초대</td>
+</tr>
+<tr>
+<td><strong>2주차</strong></td>
+<td>실무 활용 (GPTs, Apps, Work, Codex), 피드백 수집, "도입할까?" 판단</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-poc-4">8.3 충분한 PoC (4주)</h3>
+<table>
+<thead>
+<tr>
+<th>주차</th>
+<th>뭘 하나요?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1주차</strong></td>
+<td>기술 설정 (SSO, SCIM, 도메인, 그룹, 보안)</td>
+</tr>
+<tr>
+<td><strong>2주차</strong></td>
+<td>온보딩, 교육, Apps/GPTs 구성, Company Knowledge 연결</td>
+</tr>
+<tr>
+<td><strong>3주차</strong></td>
+<td>심화 활용 (Codex 팀 투입, Work Cloud 활성화, Workspace Agents)</td>
+</tr>
+<tr>
+<td><strong>4주차</strong></td>
+<td>효과 측정, 설문조사, Compliance 검증, 확대 계획 수립</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84">8.4 성공/실패 판단 기준</h3>
+<table>
+<thead>
+<tr>
+<th>측정 항목</th>
+<th>목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>매주 실제 사용자 비율</td>
+<td>참여자의 80% 이상</td>
+</tr>
+<tr>
+<td>사용자 만족도</td>
+<td>5점 만점에 4점 이상</td>
+</tr>
+<tr>
+<td>시간 절감</td>
+<td>주당 3시간 이상 (자가 보고)</td>
+</tr>
+<tr>
+<td>Codex 작업 성공률</td>
+<td>80% 이상</td>
+</tr>
+<tr>
+<td>보안 이슈</td>
+<td>0건</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85-poc">8.5 PoC 결과물</h3>
+<ul>
+<li>기술 설정 보고서</li>
+<li>사용자 피드백 + Impact Survey 결과</li>
+<li>Analytics 대시보드 스냅샷</li>
+<li>비용 분석 (시트 비용 + 크레딧 사용량)</li>
+<li>"도입한다/안 한다" 판단 + 전사 확대 로드맵</li>
+</ul>
+<hr />
+<h2 id="9-faq">9. FAQ &amp; 트러블슈팅</h2>
+<h3 id="91">9.1 도입 전 자주 묻는 질문</h3>
+<p><strong>Q: ChatGPT Enterprise와 API는 같은 건가요?</strong></p>
+<blockquote>
+<p>A: 아니요. 완전 별개입니다. Enterprise 워크스페이스 멤버여도 API Platform에 자동 접근되지 않습니다. 각각 따로 가입/관리합니다.</p>
+</blockquote>
+<p><strong>Q: 개인 유료 구독(Plus 등)에서 Enterprise로 옮기면?</strong></p>
+<blockquote>
+<p>A: 개인 구독은 자동 취소되고, 안 쓴 기간만큼 환불됩니다.</p>
+</blockquote>
+<p><strong>Q: 워크스페이스를 여러 개 쓸 수 있나요?</strong></p>
+<blockquote>
+<p>A: 네. 여러 워크스페이스 사이를 전환할 수 있습니다. 단, 데이터는 워크스페이스 간에 이동되지 않습니다.</p>
+</blockquote>
+<p><strong>Q: 개인 워크스페이스 병합(merge)을 되돌릴 수 있나요?</strong></p>
+<blockquote>
+<p>A: 아니요. 병합은 영구적입니다. 개인 대화/파일이 Enterprise 워크스페이스 관리 하에 놓이게 됩니다.</p>
+</blockquote>
+<p><strong>Q: Codex Seat인데 ChatGPT가 안 돼요?</strong></p>
+<blockquote>
+<p>A: 정상입니다. Codex Seat은 Codex만 접근 가능하고, ChatGPT는 Standard Seat이 필요합니다.</p>
+</blockquote>
+<h3 id="92">9.2 설정할 때 흔히 겪는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSO 로그인 실패</td>
+<td>IdP와 설정 불일치</td>
+<td>Global Admin Console에서 ACS URL, Issuer, 인증서 확인</td>
+</tr>
+<tr>
+<td>SCIM 동기화 이상</td>
+<td>그룹 매핑 누락</td>
+<td>IdP에서 ChatGPT SCIM 앱에 올바른 그룹 할당</td>
+</tr>
+<tr>
+<td>Codex가 안 열려요</td>
+<td>Codex Seat에서 ChatGPT 접근 시도</td>
+<td>Standard Seat으로 변경하거나, Codex 전용 경로로 접근</td>
+</tr>
+<tr>
+<td>App 연결 실패</td>
+<td>OAuth 도메인 미승인</td>
+<td>Admin &gt; Permissions에서 허용 도메인 추가</td>
+</tr>
+<tr>
+<td>Work Cloud가 안 돼요</td>
+<td>역할에 Work Cloud 권한 없음</td>
+<td>Permissions &amp; Roles에서 해당 역할에 Work Cloud 접근 추가</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93">9.3 운영 중 문제 해결</h3>
+<p><strong>"사용이 일시 제한됐어요":</strong>
+- 남용 방지 가드레일에 걸린 것. 자동 추출, 계정 공유, 재판매가 아닌지 확인
+- 정상 사용이라면 지원팀에 연락하면 해제됨</p>
+<p><strong>Compliance API 파트너 연동 문제:</strong>
+1. 먼저 파트너(예: Netskope, Purview)에 문의
+2. 파트너가 "OpenAI 쪽 문제"라 판단하면 → 파트너가 OpenAI 지원팀에 케이스 생성
+3. Workspace Owner가 OpenAI에 정보 공유 동의 필요</p>
+<p><strong>모델이 안 보여요:</strong>
+- 모델 가용성은 워크스페이스 설정 + RBAC + 롤아웃 상태에 따라 다름
+- Admin &gt; Permissions에서 "Early Model Access" 토글 확인</p>
+<hr />
+<h2 id="10">10. 참고 자료 모음</h2>
+<h3 id="_1">공식 문서</h3>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT Enterprise 소개</td>
+<td>https://help.openai.com/en/articles/8265053-what-is-chatgpt-enterprise</td>
+</tr>
+<tr>
+<td>관리자 퀵스타트 (9단계)</td>
+<td>https://help.openai.com/en/articles/20001264-chatgpt-enterprise-admin-quickstart</td>
+</tr>
+<tr>
+<td>전체 가이드 모음</td>
+<td>https://help.openai.com/en/collections/5688074-chatgpt-enterprise</td>
+</tr>
+<tr>
+<td>Compliance Platform</td>
+<td>https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers</td>
+</tr>
+<tr>
+<td>모델 &amp; 사용량 제한</td>
+<td>https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-limits</td>
+</tr>
+<tr>
+<td>릴리스 노트</td>
+<td>https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-notes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">관리 가이드</h3>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>워크스페이스 설정</td>
+<td>https://help.openai.com/en/articles/8411955</td>
+</tr>
+<tr>
+<td>멤버·시트·역할 관리</td>
+<td>https://help.openai.com/en/articles/8266401</td>
+</tr>
+<tr>
+<td>Groups (그룹)</td>
+<td>https://help.openai.com/en/articles/9083985</td>
+</tr>
+<tr>
+<td>RBAC (역할 기반 접근 제어)</td>
+<td>https://help.openai.com/en/articles/11750701</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">도움이 필요할 때</h3>
+<ul>
+<li>Help Center: https://help.openai.com/</li>
+<li>지원 요청: https://help.openai.com/en/articles/6614161</li>
+<li>서비스 상태 확인: https://status.openai.com/</li>
+</ul>
+</div>
+</body>
+</html>

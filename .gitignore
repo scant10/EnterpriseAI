@@ -1,0 +1,11 @@
+# 참고용 링크 파일 (업로드 제외)
+엔터프라이즈AI.txt
+
+# Terraform
+terraform/gemini-enterprise/.terraform/
+terraform/gemini-enterprise/*.tfstate
+terraform/gemini-enterprise/*.tfstate.backup
+terraform/gemini-enterprise/.terraform.lock.hcl
+
+# OS
+.DS_Store
