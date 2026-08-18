@@ -11,7 +11,8 @@
 EnterpriseAI/
 ├── md/                          ← 마크다운 플레이북 (개념/가이드)
 ├── html/                        ← HTML 플레이북 (브라우저 열람)
-├── implementation/              ← 🆕 파트너 엔지니어 실행 가이드
+├── implementation/              ← 파트너 엔지니어 실행 가이드
+├── labs/gemini-enterprise/      ← 🆕 Gemini Enterprise 핸즈온 실습
 ├── terraform/gemini-enterprise/ ← Gemini Enterprise Terraform 코드
 └── README.md                    ← 이 파일
 ```
@@ -41,6 +42,24 @@ EnterpriseAI/
 | **3제품 비교** | [Enterprise-AI-Comparison.html](html/Enterprise-AI-Comparison.html) |
 
 > 💡 GitHub에서 HTML 파일을 직접 렌더링하지 않으므로, 로컬에 클론 후 브라우저로 열거나 GitHub Pages를 활성화하세요.
+
+---
+
+## 🔬 실습 가이드 (Hands-on Labs)
+
+GCP Free Trial($300 크레딧)로 직접 따라하는 핸즈온 랩입니다. 공식 문서 기반으로 검증된 절차만 포함.
+
+| 제품 | 실습 가이드 | 비고 |
+|------|-----------|------|
+| Gemini Enterprise | [Gemini-Enterprise-Lab-Guide.md](labs/gemini-enterprise/Gemini-Enterprise-Lab-Guide.md) | HTML 버전, 아키텍처 drawio 포함 |
+
+📂 [labs/gemini-enterprise/](labs/gemini-enterprise/)
+
+| 파일 | 설명 |
+|------|------|
+| `Gemini-Enterprise-Lab-Guide.md` | 실습 가이드 (md) |
+| `Gemini-Enterprise-Lab-Guide.html` | 실습 가이드 (브라우저 열람) |
+| `gemini-enterprise-architecture.drawio` | 아키텍처 다이어그램 (draw.io) |
 
 ---
 

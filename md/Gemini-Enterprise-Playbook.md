@@ -101,12 +101,13 @@ Google Cloud 프로젝트 안의 Gemini Enterprise 앱
 ### 2.4 시작하려면 뭘 켜야 하나요? (필수 API)
 
 Google Cloud에서는 기능을 쓰려면 해당 "API를 활성화"해야 합니다:
-- Vertex AI API
+- Agent Platform API (구 Vertex AI API, 엔드포인트: `aiplatform.googleapis.com`)
 - Gemini Enterprise (Discovery Engine) API
 - Cloud Storage API
 - Identity and Access Management API
 
 > 💡 "API 활성화"란? 스위치를 켜는 것과 같습니다. "이 기능 쓸게요"라고 Google Cloud에 알리는 것.
+> ⚠️ Console 라이브러리에서 "Vertex AI"로 검색하면 안 나올 수 있습니다. **"Agent Platform"**으로 검색하세요.
 
 ### 2.5 배포 방법 3가지
 

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Gemini Enterprise 실습 가이드</title>
+<style>*{box-sizing:border-box}body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:0;background:#fff;color:#2d3748;font-size:15px;line-height:1.8}.header-bar{background:linear-gradient(135deg,#1a73e8 0%,#0d47a1 100%);padding:32px 40px;color:#fff;text-align:center}.header-bar h1{margin:0;font-size:1.8em;font-weight:800}.header-bar p{margin:8px 0 0;opacity:.9;font-size:.95em}.container{max-width:920px;margin:0 auto;padding:40px 40px 80px}h2{font-size:1.35em;font-weight:700;color:#1a73e8;margin:48px 0 16px;padding:12px 16px;background:#e8f0fe;border-radius:8px;border-left:4px solid #1a73e8}h3{font-size:1.08em;font-weight:700;color:#1e293b;margin:28px 0 10px;padding:6px 0;border-bottom:1px solid #e2e8f0}h4{font-size:1em;font-weight:600;color:#475569;margin:20px 0 8px}p{margin:10px 0;color:#374151}table{border-collapse:separate;border-spacing:0;width:100%;margin:16px 0;font-size:.87em;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid #e2e8f0}th{background:#f1f5f9;color:#1e293b;font-weight:700;padding:10px 14px;text-align:left;border-bottom:2px solid #e2e8f0}td{padding:9px 14px;border-bottom:1px solid #f1f5f9;vertical-align:top}tr:last-child td{border-bottom:none}tr:hover td{background:#f8fafc}code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.87em;font-family:'SF Mono',Menlo,monospace;color:#c2185b}pre{background:#0f172a;color:#e2e8f0;padding:16px 20px;border-radius:10px;overflow-x:auto;font-size:.83em;line-height:1.6;margin:14px 0;box-shadow:0 3px 10px rgba(0,0,0,.1)}pre code{background:none;padding:0;color:inherit;font-size:1em}blockquote{border-left:4px solid #1a73e8;margin:16px 0;padding:12px 16px;background:#e8f0fe;border-radius:0 8px 8px 0;color:#1565c0;font-size:.91em}ul,ol{padding-left:22px;margin:10px 0}li{margin:5px 0;color:#374151}a{color:#1a73e8;text-decoration:none;font-weight:500}a:hover{text-decoration:underline}hr{border:none;border-top:2px solid #e8f0fe;margin:36px 0}strong{color:#1e293b}@media(max-width:768px){.container{padding:20px 16px 60px}.header-bar{padding:24px 16px}.header-bar h1{font-size:1.4em}table{font-size:.8em}}</style>
+</head><body>
+<div class="header-bar"><h1>🔬 Gemini Enterprise 실습 가이드</h1><p>GCP Free Trial ($300 크레딧) | 공식 문서 기반 검증 | CLI 🖥️ + Console 🌐</p></div>
+<div class="container"><blockquote>
+<p>GCP Free Trial ($300 크레딧)로 Gemini Enterprise를 직접 체험하는 핸즈온 가이드
+<strong>이 문서는 Google Cloud 공식 Quickstart 문서를 기반으로 검증된 절차만 포함합니다.</strong>
+참고: https://docs.cloud.google.com/gemini/enterprise/docs/quickstart-gemini-enterprise</p>
+<p>소요 시간: 약 1~2시간
+전제: GCP Free Trial 가입 완료, $300 크레딧 확보</p>
+</blockquote>
+<hr />
+<h2 id="lab-0">Lab 0: 사전 준비</h2>
+<h3 id="_1">필요한 것</h3>
+<ul>
+<li>Google Cloud 계정 (Free Trial 가입 완료)</li>
+<li>웹 브라우저 (Chrome 권장)</li>
+<li>(선택) gcloud CLI — CLI로도 실습하려면 설치</li>
+</ul>
+<h3 id="cli">CLI 도구 설치 (선택)</h3>
+<pre><code class="language-bash"># macOS
+brew install google-cloud-sdk
+
+# 설치 확인
+gcloud version
+
+# 로그인
+gcloud auth login
+gcloud auth application-default login
+</code></pre>
+<h3 id="console">Console 접속 (필수)</h3>
+<ul>
+<li>https://console.cloud.google.com 접속</li>
+<li>Free Trial 계정으로 로그인</li>
+</ul>
+<hr />
+<h2 id="lab-1-api">Lab 1: 프로젝트 및 API 활성화</h2>
+<h3 id="console_1">🌐 Console 방식</h3>
+<ol>
+<li>https://console.cloud.google.com 접속</li>
+<li>상단 프로젝트 선택 드롭다운 &gt; <strong>"새 프로젝트"</strong> 클릭</li>
+<li>프로젝트 이름: <code>Gemini Enterprise Lab</code></li>
+<li>"만들기" 클릭</li>
+<li>생성된 프로젝트 선택</li>
+<li>아래 링크를 클릭하여 필수 API 4개를 한 번에 활성화:</li>
+</ol>
+<p>👉 <a href="https://console.cloud.google.com/apis/enableflow?apiid=aiplatform.googleapis.com,discoveryengine.googleapis.com,storage.googleapis.com,iam.googleapis.com">API 활성화 링크</a></p>
+<blockquote>
+<p>이 링크는 Google 공식 Quickstart에서 제공하는 것과 동일합니다.
+Agent Platform(구 Vertex AI), Discovery Engine, Cloud Storage, IAM 4개가 동시에 활성화됩니다.</p>
+</blockquote>
+<ol>
+<li>"사용 설정" 또는 "Enable" 클릭</li>
+</ol>
+<h3 id="cli_1">🖥️ CLI 방식</h3>
+<pre><code class="language-bash"># 프로젝트 생성
+gcloud projects create gemini-lab-001 --name=&quot;Gemini Enterprise Lab&quot;
+gcloud config set project gemini-lab-001
+
+# 결제 연결
+gcloud billing accounts list
+gcloud billing projects link gemini-lab-001 --billing-account=YOUR_BILLING_ID
+
+# API 4개 활성화
+gcloud services enable \
+  aiplatform.googleapis.com \
+  discoveryengine.googleapis.com \
+  storage.googleapis.com \
+  iam.googleapis.com
+</code></pre>
+<h3 id="_2">✅ 확인</h3>
+<ul>
+<li>Console: API 및 서비스 &gt; 사용 설정된 API에서 4개 확인</li>
+<li>CLI: <code>gcloud services list --enabled | grep -E "aiplatform|discovery|storage|iam"</code></li>
+</ul>
+<hr />
+<h2 id="lab-2-gemini-enterprise">Lab 2: Gemini Enterprise 앱 만들기</h2>
+<blockquote>
+<p>📖 공식 문서: https://docs.cloud.google.com/gemini/enterprise/docs/create-app</p>
+</blockquote>
+<h3 id="console_2">🌐 Console 방식</h3>
+<ol>
+<li><a href="https://console.cloud.google.com/gemini-enterprise/">Gemini Enterprise 페이지</a> 이동</li>
+<li><strong>"앱 만들기"</strong> 클릭</li>
+<li>설정:</li>
+<li><strong>앱 이름</strong>: <code>My Lab App</code> (자유 입력)</li>
+<li><strong>앱 ID</strong>: 자동 생성됨 (수정하려면 "수정" 클릭)</li>
+<li><strong>앱 위치</strong>: <code>전역(전 세계)</code> 선택</li>
+<li><strong>회사 이름</strong> (선택): <code>Lab Company</code></li>
+<li><strong>"만들기"</strong> 클릭</li>
+</ol>
+<blockquote>
+<p>앱이 생성되면 앱의 <strong>개요 페이지</strong>로 자동 이동됩니다.</p>
+</blockquote>
+<h3 id="_3">✅ 확인</h3>
+<p>Console &gt; Gemini Enterprise에서 생성한 앱이 목록에 표시</p>
+<hr />
+<h2 id="lab-3">Lab 3: 자체 데이터로 데이터 스토어 만들기</h2>
+<h3 id="step-1-cloud-storage">Step 1: Cloud Storage 버킷 생성 + 파일 업로드</h3>
+<h4 id="console_3">🌐 Console 방식</h4>
+<ol>
+<li>Console &gt; <strong>Cloud Storage</strong> &gt; <strong>버킷</strong> &gt; <strong>"만들기"</strong></li>
+<li>설정:</li>
+<li>버킷 이름: <code>YOUR_PROJECT_ID-lab-docs</code> (프로젝트 ID 기반으로 고유하게)</li>
+<li>위치 유형: "리전" &gt; <code>us-central1</code></li>
+<li>나머지 기본값 유지</li>
+<li><strong>"만들기"</strong> 클릭</li>
+<li>생성된 버킷 클릭 &gt; <strong>"파일 업로드"</strong> 또는 <strong>"폴더 업로드"</strong></li>
+<li>아래 샘플 파일 3개를 로컬에 만들어 업로드:</li>
+</ol>
+<p><strong>파일 1: <code>vacation-policy.txt</code></strong></p>
+<pre><code>[회사 휴가 정책]
+1. 연차: 입사 1년차 15일, 2년차 이상 20일
+2. 병가: 연간 10일 (진단서 필요)
+3. 특별휴가: 결혼 5일, 출산 10일, 가족상 3일
+4. 휴가 신청: 3일 전 팀장 승인 필요
+5. 미사용 연차: 최대 5일까지 이월 가능
+</code></pre>
+<p><strong>파일 2: <code>it-security-policy.txt</code></strong></p>
+<pre><code>[IT 보안 정책]
+1. 비밀번호: 최소 12자, 대소문자+숫자+특수문자 포함, 90일마다 변경
+2. 2FA(이중 인증): 모든 시스템에 필수 적용
+3. VPN: 사외에서 사내 시스템 접근 시 반드시 VPN 사용
+4. USB: 승인되지 않은 외부 저장장치 사용 금지
+5. 화면잠금: 5분 미사용 시 자동 잠금
+6. 소프트웨어: IT팀 승인 없이 설치 금지
+7. 보안 교육: 연 2회 필수 이수
+</code></pre>
+<p><strong>파일 3: <code>onboarding-guide.txt</code></strong></p>
+<pre><code>[신입사원 온보딩 가이드]
+Day 1: HR 오리엔테이션, 계정 발급, 보안 교육, 사무용품 수령
+Day 2: 팀 소개, 업무 도구(Slack, Jira, Gmail) 설정, 멘토 배정
+Week 1: 팀 프로젝트 참관, 사내 시스템 학습, 점심 미팅
+Week 2: 첫 업무 배정, 멘토와 1:1 미팅, 질문 정리
+Month 1: 수습 중간 평가, 피드백 세션, 목표 설정
+</code></pre>
+<h4 id="cli_2">🖥️ CLI 방식</h4>
+<pre><code class="language-bash"># 버킷 생성
+gcloud storage buckets create gs://YOUR_PROJECT_ID-lab-docs \
+  --location=us-central1 \
+  --project=YOUR_PROJECT_ID
+
+# 샘플 파일 생성
+mkdir -p /tmp/lab-docs
+
+cat &gt; /tmp/lab-docs/vacation-policy.txt &lt;&lt; 'EOF'
+[회사 휴가 정책]
+1. 연차: 입사 1년차 15일, 2년차 이상 20일
+2. 병가: 연간 10일 (진단서 필요)
+3. 특별휴가: 결혼 5일, 출산 10일, 가족상 3일
+4. 휴가 신청: 3일 전 팀장 승인 필요
+5. 미사용 연차: 최대 5일까지 이월 가능
+EOF
+
+cat &gt; /tmp/lab-docs/it-security-policy.txt &lt;&lt; 'EOF'
+[IT 보안 정책]
+1. 비밀번호: 최소 12자, 대소문자+숫자+특수문자 포함, 90일마다 변경
+2. 2FA(이중 인증): 모든 시스템에 필수 적용
+3. VPN: 사외에서 사내 시스템 접근 시 반드시 VPN 사용
+4. USB: 승인되지 않은 외부 저장장치 사용 금지
+5. 화면잠금: 5분 미사용 시 자동 잠금
+6. 소프트웨어: IT팀 승인 없이 설치 금지
+7. 보안 교육: 연 2회 필수 이수
+EOF
+
+cat &gt; /tmp/lab-docs/onboarding-guide.txt &lt;&lt; 'EOF'
+[신입사원 온보딩 가이드]
+Day 1: HR 오리엔테이션, 계정 발급, 보안 교육, 사무용품 수령
+Day 2: 팀 소개, 업무 도구(Slack, Jira, Gmail) 설정, 멘토 배정
+Week 1: 팀 프로젝트 참관, 사내 시스템 학습, 점심 미팅
+Week 2: 첫 업무 배정, 멘토와 1:1 미팅, 질문 정리
+Month 1: 수습 중간 평가, 피드백 세션, 목표 설정
+EOF
+
+# 업로드
+gcloud storage cp /tmp/lab-docs/* gs://YOUR_PROJECT_ID-lab-docs/
+</code></pre>
+<p><strong>✅ 확인:</strong></p>
+<pre><code class="language-bash">gcloud storage ls gs://YOUR_PROJECT_ID-lab-docs/
+# 3개 파일이 표시되면 성공
+</code></pre>
+<hr />
+<h3 id="step-2-console">Step 2: 데이터 스토어 생성 (Console)</h3>
+<ol>
+<li><a href="https://console.cloud.google.com/gemini-enterprise/">Gemini Enterprise 페이지</a> 이동</li>
+<li>앱 선택 &gt; <strong>"설정 완료"</strong> 또는 좌측 메뉴 <strong>"데이터 스토어"</strong> 클릭</li>
+<li><strong>"데이터 스토어 만들기"</strong> 클릭</li>
+<li>데이터 소스: <strong>Cloud Storage</strong> &gt; <strong>"선택"</strong> 클릭</li>
+<li>설정:</li>
+<li><strong>비정형 데이터 가져오기</strong>: "문서" 선택 확인</li>
+<li><strong>동기화 빈도</strong>: "일회성" 선택</li>
+<li><strong>가져올 폴더 또는 파일</strong>: "폴더" 선택</li>
+<li><strong>경로 입력</strong>: <strong>"찾아보기"</strong> 버튼 클릭 → 내 버킷(<code>YOUR_PROJECT_ID-lab-docs</code>) 선택 → <strong>"선택"</strong> 클릭</li>
+<li><strong>"계속"</strong> 클릭</li>
+<li><strong>데이터 스토어 이름</strong>: <code>company-docs</code> (자유 입력)</li>
+<li><strong>"만들기"</strong> 클릭</li>
+</ol>
+<blockquote>
+<p>⏳ 색인 생성에 수 분~십수 분 소요. "연결된 데이터 스토어" 페이지에서 상태 확인.</p>
+<p>💡 <strong>"찾아보기" 버튼을 쓰면</strong> 경로 포맷 에러가 발생하지 않습니다. 직접 타이핑하면 <code>gs://</code> 포함 여부에 따라 에러 가능.</p>
+</blockquote>
+<h3 id="_4">✅ 확인</h3>
+<p>Console &gt; Gemini Enterprise &gt; 앱 &gt; 연결된 데이터 스토어에서 <code>company-docs</code>가 표시되고, 문서 3개가 색인됨</p>
+<hr />
+<h2 id="lab-4">Lab 4: 앱 미리보기 (검색 테스트)</h2>
+<blockquote>
+<p>⚠️ 색인 생성이 완료될 때까지 수 분 대기 후 진행하세요.</p>
+</blockquote>
+<h3 id="console_4">🌐 Console 방식</h3>
+<ol>
+<li>Console &gt; Gemini Enterprise &gt; 앱 선택 &gt; 좌측 메뉴 <strong>"개요"</strong> 클릭</li>
+<li><strong>"Gemini Enterprise 웹 앱이 준비되었습니다"</strong> 아래 링크 클릭 → 새 탭에서 웹 앱 열림</li>
+<li><strong>커넥터</strong> 버튼 클릭 → "Google 검색"이 <strong>선택되지 않았는지</strong> 확인 (내부 데이터만 검색하기 위해)</li>
+<li>검색창에 질문 입력:</li>
+<li><code>연차가 몇 일이야?</code></li>
+<li><code>비밀번호 규칙이 뭐야?</code></li>
+<li><code>신입사원 첫 주에 뭘 해?</code></li>
+</ol>
+<blockquote>
+<p>💡 업로드한 문서(휴가정책, 보안정책, 온보딩) 기반으로 답변이 와야 합니다.
+답변이 "잘 모르겠습니다"로 나오면 색인이 아직 안 끝난 것. 몇 분 더 기다리고 재시도.</p>
+</blockquote>
+<h3 id="_5">✅ 확인</h3>
+<ul>
+<li>자체 문서 내용 기반으로 답변 생성됨</li>
+<li>답변에 출처(citation)가 표시됨 (예: vacation-policy.txt)</li>
+</ul>
+<hr />
+<h2 id="lab-5">Lab 5: 검색 웹 앱 구성 (커스터마이징)</h2>
+<blockquote>
+<p>📖 공식 문서: https://docs.cloud.google.com/gemini/enterprise/docs/configure-assistant</p>
+</blockquote>
+<h3 id="console_5">🌐 Console 방식</h3>
+<ol>
+<li>Console &gt; Gemini Enterprise &gt; 앱 선택 &gt; 좌측 메뉴 <strong>"구성"</strong> 클릭</li>
+</ol>
+<h4 id="5-1-ui">5-1. 검색 UI 탭</h4>
+<ol>
+<li><strong>"검색 UI"</strong> 탭 선택</li>
+<li>디자인 및 브랜딩 &gt; 로고 URL 변경 (선택):
+   <code>https://storage.googleapis.com/cloud-samples-data/gen-app-builder/search/cymbal-bank-logo.png</code></li>
+<li>변경 시 <strong>"저장 및 게시"</strong> 클릭</li>
+</ol>
+<h4 id="5-2-plus">5-2. 어시스턴트 탭 (Plus 버전 필요)</h4>
+<ol>
+<li><strong>"어시스턴트"</strong> 탭으로 이동</li>
+<li><strong>"추가 LLM 시스템 요청 사항"</strong> 섹션 &gt; "맞춤설정" 선택</li>
+<li>시스템 요청 입력:
+   <code>한국어로 답변하세요.
+   답변은 간결하게 요약하세요.
+   출처를 항상 인용하세요.</code></li>
+<li><strong>"웹 그라운딩 사용 설정"</strong> — 토글로 활성화/비활성화 선택</li>
+<li><strong>"차단된 문구"</strong> — 금지할 단어 추가 (선택)</li>
+<li><strong>"채팅 기록 보관 기간"</strong> — 1일~180일 중 선택 (기본 60일)</li>
+<li><strong>"저장 및 게시"</strong> 클릭</li>
+</ol>
+<blockquote>
+<p>⚠️ 어시스턴트 구성은 <strong>Plus 버전</strong>이 필요합니다. Free Trial 에디션에서 이 탭이 비활성이면 건너뛰세요.</p>
+</blockquote>
+<h3 id="_6">✅ 확인</h3>
+<p>웹 앱에서 질문 → 설정한 스타일(한국어, 간결)로 답변이 오면 성공</p>
+<hr />
+<h2 id="lab-6">Lab 6: 웹 앱 기능 관리</h2>
+<blockquote>
+<p>📖 공식 문서: https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features</p>
+</blockquote>
+<h3 id="console_6">🌐 Console 방식</h3>
+<ol>
+<li>Console &gt; Gemini Enterprise &gt; 앱 선택</li>
+<li>좌측 메뉴 <strong>"구성"</strong> 클릭</li>
+<li><strong>"기능 관리"</strong> 탭 클릭</li>
+<li>토글로 사용자에게 제공할 기능을 켜고 끌 수 있습니다:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>에이전트 갤러리</td>
+<td>사전 빌드 에이전트 목록 표시</td>
+</tr>
+<tr>
+<td>Agent Designer</td>
+<td>사용자가 직접 에이전트 생성 가능</td>
+</tr>
+<tr>
+<td>모델 선택기</td>
+<td>사용자가 Gemini 모델을 직접 선택</td>
+</tr>
+<tr>
+<td>이미지 생성</td>
+<td>이미지 생성 기능 사용</td>
+</tr>
+<tr>
+<td>세션 공유</td>
+<td>대화를 다른 사용자와 공유</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td>대화 옆에서 문서/슬라이드 편집</td>
+</tr>
+<tr>
+<td>Google Drive 업로드</td>
+<td>Drive 파일을 대화에 첨부</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>원하는 기능 토글 활성화/비활성화</li>
+<li>(변경 시) <strong>"저장"</strong> 클릭</li>
+</ol>
+<blockquote>
+<p>💡 웹 앱 URL 확인은 Lab 4에서 사용한 것처럼 <strong>"개요"</strong> 페이지 &gt; "Gemini Enterprise 웹 앱이 준비되었습니다" 링크에서 가능합니다.</p>
+</blockquote>
+<h3 id="_7">✅ 확인</h3>
+<p>웹 앱에서 활성화한 기능(예: 모델 선택기)이 보이고, 비활성화한 기능이 보이지 않으면 성공</p>
+<hr />
+<h2 id="lab-7-terraform">Lab 7: Terraform으로 데이터 스토어 생성</h2>
+<blockquote>
+<p>📖 공식 문서: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-terraform</p>
+</blockquote>
+<h3 id="cli-terraform">🖥️ CLI 방식 (Terraform)</h3>
+<pre><code class="language-bash">cd /path/to/EnterpriseAI/terraform/gemini-enterprise
+
+# terraform.tfvars에서 project_id를 실제 값으로 수정
+vi terraform.tfvars
+
+# WIF는 개인 계정에서 불가 → 비활성화
+mv wif.tf wif.tf.disabled
+# outputs.tf에서 wif 관련 output도 주석 처리
+
+# 배포
+terraform init
+terraform plan
+terraform apply   # &quot;yes&quot; 입력
+</code></pre>
+<h3 id="_8">✅ 확인</h3>
+<pre><code class="language-bash">terraform output
+# data_store_ids에 생성된 스토어 ID 표시
+</code></pre>
+<p>Console &gt; Gemini Enterprise &gt; 데이터 스토어에서도 확인 가능</p>
+<h3 id="_9">정리</h3>
+<pre><code class="language-bash">terraform destroy   # &quot;yes&quot; 입력
+mv wif.tf.disabled wif.tf
+</code></pre>
+<hr />
+<h2 id="lab-8">Lab 8: 감사 로그 확인</h2>
+<blockquote>
+<p>📖 공식 문서: https://docs.cloud.google.com/gemini/enterprise/docs/audit-logging</p>
+</blockquote>
+<h3 id="console_7">🌐 Console 방식</h3>
+<ol>
+<li>Console &gt; <strong>Logging</strong> &gt; <strong>로그 탐색기</strong></li>
+<li>쿼리 입력:
+   <code>protoPayload.serviceName="discoveryengine.googleapis.com"</code></li>
+<li><strong>"쿼리 실행"</strong> 클릭</li>
+<li>Lab 4에서 검색한 기록이 로그로 표시되는지 확인</li>
+</ol>
+<h3 id="cli_3">🖥️ CLI 방식</h3>
+<pre><code class="language-bash">gcloud logging read \
+  'protoPayload.serviceName=&quot;discoveryengine.googleapis.com&quot;' \
+  --project=YOUR_PROJECT_ID \
+  --limit=10 \
+  --format=&quot;table(timestamp, protoPayload.methodName, protoPayload.authenticationInfo.principalEmail)&quot;
+</code></pre>
+<h3 id="_10">✅ 확인</h3>
+<ul>
+<li><code>methodName</code>: 어떤 API가 호출됐는지</li>
+<li><code>principalEmail</code>: 누가 호출했는지 (본인 이메일)</li>
+<li>검색 API 호출 이력이 보이면 성공</li>
+</ul>
+<hr />
+<h2 id="lab-9">Lab 9: 리소스 정리 (크레딧 절약)</h2>
+<blockquote>
+<p>📖 공식 문서: https://docs.cloud.google.com/gemini/enterprise/docs/delete-app</p>
+</blockquote>
+<h3 id="console_8">🌐 Console 방식</h3>
+<ol>
+<li>Console &gt; Gemini Enterprise &gt; 앱 선택 &gt; <strong>"삭제"</strong></li>
+<li>Console &gt; Gemini Enterprise &gt; 데이터 스토어 선택 &gt; <strong>"삭제"</strong></li>
+<li>(선택) Console &gt; IAM 및 관리 &gt; 설정 &gt; <strong>"프로젝트 종료"</strong></li>
+</ol>
+<h3 id="cli_4">🖥️ CLI 방식</h3>
+<pre><code class="language-bash"># 프로젝트 삭제 (가장 깔끔, 30일 내 복구 가능)
+gcloud projects delete YOUR_PROJECT_ID
+</code></pre>
+<hr />
+<h2 id="_11">실습 완료 체크리스트</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lab</th>
+<th>내용</th>
+<th style="text-align: center;">CLI</th>
+<th style="text-align: center;">Console</th>
+<th style="text-align: center;">완료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>사전 준비</td>
+<td>로그인, (선택) gcloud 설치</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>1</td>
+<td>프로젝트 + API</td>
+<td>프로젝트 생성, API 4개 활성화</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>앱 만들기</td>
+<td>Gemini Enterprise 앱 생성</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>데이터 스토어</td>
+<td>Cloud Storage에서 샘플 데이터 연결</td>
+<td style="text-align: center;">△</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>검색 테스트</td>
+<td>웹 앱에서 질문하여 답변 확인</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>커스터마이징</td>
+<td>UI, 어시스턴트, 차단 문구 설정</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td>웹 앱 공유</td>
+<td>URL 복사하여 외부에서 접근 확인</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Terraform</td>
+<td>IaC로 데이터 스토어 생성</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">확인</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>감사 로그</td>
+<td>Cloud Logging에서 활동 기록 확인</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>리소스 정리</td>
+<td>앱/스토어/프로젝트 삭제</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">☐</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="free-trial-organization">Free Trial로 못 하는 것 (Organization 필요)</h2>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>직원 ID 제휴 (WIF)</td>
+<td>Organization 필수</td>
+</tr>
+<tr>
+<td>VPC 서비스 제어</td>
+<td>Organization Policy 필수</td>
+</tr>
+<tr>
+<td>CMEK (고객 관리 암호화)</td>
+<td>Organization 권장</td>
+</tr>
+<tr>
+<td>액세스 투명성</td>
+<td>Organization 필수</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>이 기능들은 고객사 환경(Organization 있는)에서 실제 구축 시 적용합니다.
+절차는 <code>implementation/Gemini-Implementation-Guide.md</code>의 보안 섹션 참고.</p>
+</blockquote>
+<hr />
+<h2 id="_12">참고 자료</h2>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공식 Quickstart</td>
+<td>https://docs.cloud.google.com/gemini/enterprise/docs/quickstart-gemini-enterprise</td>
+</tr>
+<tr>
+<td>앱 만들기</td>
+<td>https://docs.cloud.google.com/gemini/enterprise/docs/create-app</td>
+</tr>
+<tr>
+<td>어시스턴트 구성</td>
+<td>https://docs.cloud.google.com/gemini/enterprise/docs/configure-assistant</td>
+</tr>
+<tr>
+<td>프롬프트 칩 구성</td>
+<td>https://docs.cloud.google.com/gemini/enterprise/docs/configure-prompt-chips</td>
+</tr>
+<tr>
+<td>Terraform 데이터 스토어</td>
+<td>https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-terraform</td>
+</tr>
+<tr>
+<td>감사 로그</td>
+<td>https://docs.cloud.google.com/gemini/enterprise/docs/audit-logging</td>
+</tr>
+<tr>
+<td>Colab 노트북 (API 실습)</td>
+<td>https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/search/gemini-enterprise/intro_gemini_enterprise.ipynb</td>
+</tr>
+</tbody>
+</table></div></body></html>

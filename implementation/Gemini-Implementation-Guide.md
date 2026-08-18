@@ -115,6 +115,7 @@ gcloud projects create PROJECT_ID --name="Gemini Enterprise" --organization=ORG_
 gcloud billing projects link PROJECT_ID --billing-account=BILLING_ACCOUNT_ID
 
 # 필수 API 활성화 (4개)
+# ⚠️ Vertex AI API → Agent Platform API로 이름 변경됨 (엔드포인트 동일)
 gcloud services enable discoveryengine.googleapis.com \
   aiplatform.googleapis.com \
   storage.googleapis.com \
